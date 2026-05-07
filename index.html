@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xクローン</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 認証画面 -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-container">
+        <div class="logo">𝕏</div>
+        <h1>今すぐはじめよう</h1>
+
+        <div id="auth-tabs">
+          <button class="tab-btn active" data-tab="login">ログイン</button>
+          <button class="tab-btn" data-tab="register">新規登録</button>
+        </div>
+
+        <form id="auth-form">
+          <div id="username-field" class="form-group hidden">
+            <label for="username">ユーザー名</label>
+            <input type="text" id="username" placeholder="例: taro_yamada" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" placeholder="example@email.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" placeholder="6文字以上" autocomplete="current-password" required />
+          </div>
+          <div id="auth-error" class="error-msg hidden"></div>
+          <button type="submit" id="auth-submit-btn" class="btn-primary">ログイン</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- メイン画面 -->
+    <div id="main-screen" class="screen hidden">
+      <header>
+        <div class="header-inner">
+          <span class="logo">𝕏</span>
+          <div class="header-right">
+            <span id="header-username" class="username-display"></span>
+            <button id="logout-btn" class="btn-ghost">ログアウト</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="timeline-container">
+          <!-- 投稿フォーム -->
+          <div class="post-form-card">
+            <div class="post-form-inner">
+              <div class="avatar-placeholder"></div>
+              <div class="post-form-right">
+                <textarea
+                  id="post-input"
+                  placeholder="いまどうしてる？"
+                  maxlength="280"
+                  rows="3"
+                ></textarea>
+                <div class="post-form-footer">
+                  <span id="char-count" class="char-count">280</span>
+                  <button id="post-btn" class="btn-primary" disabled>ポストする</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- タイムライン -->
+          <div id="timeline">
+            <div class="loading">読み込み中...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
